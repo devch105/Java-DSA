@@ -5,10 +5,10 @@ import java.util.Arrays;
 public class AssignCookies {
 
     public static void main(String[] args) {
-        int[] g = { 1, 2, 3 };
-        int[] s = { 1, 1 };
+        int[] children = { 1, 2, 3 };
+        int[] cookies = { 1, 1 };
         AssignCookies ac = new AssignCookies();
-        System.out.println(ac.findContentChildren(g, s));
+        System.out.println(ac.findContentChildren(children, cookies));
     }
 
     public int findContentChildren(int[] g, int[] s) {
