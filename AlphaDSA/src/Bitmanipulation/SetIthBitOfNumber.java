@@ -5,7 +5,8 @@ public class SetIthBitOfNumber {
         
         int n = 13;
     int k =2;
-    
+    System.out.println("Result: " + setIthBit(n, k));
+
     }
 
     public static int setIthBit(int n , int k){
