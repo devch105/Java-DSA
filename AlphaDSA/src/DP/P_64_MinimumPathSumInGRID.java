@@ -3,6 +3,8 @@ package DP;
 import java.util.HashMap;
 
 public class P_64_MinimumPathSumInGRID {
+
+    static  int INF = (int) 1e9;
     
     public static void main(String[] args) {
         
@@ -18,7 +20,30 @@ public class P_64_MinimumPathSumInGRID {
     public static int minimumPath(int grid[][]){
         HashMap<String,Integer> map = new HashMap<>();
         System.out.println("-----------------------------------------------------------------");
-        return  solve(grid, 0, 0, map);
+        int dp[][] = new int[grid.length][grid[0].length];
+        int n = grid.length;
+        int m = grid[0].length;
+        return func(grid, n-1, m-1, dp);
+    }
+
+
+    
+    public static  int func(int grid[][] , int i , int j , int dp[][]){
+        if(i<0 || j<0){
+            return INF;
+        }
+
+        if(i==0 && j==0){
+            return grid[i][j];
+        }
+        if(dp[i][j]!=0){
+            return dp[i][j];
+        }
+
+        int up = grid[i][j] + func(grid, i-1, j, dp);
+        int left = grid[i][j] + func(grid, i, j-1, dp);
+
+        return dp[i][j] = Math.min(up, left);
     }
 
     public static  int solve(int grid[][] , int i , int j , HashMap<String,Integer> map){
@@ -30,7 +55,7 @@ public class P_64_MinimumPathSumInGRID {
        }
 
        if(i>=n || j>=m){
-        return Integer.MAX_VALUE;
+        return INF;
        }
 
        String key = i+"-"+j;
