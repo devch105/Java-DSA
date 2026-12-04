@@ -1,72 +1,47 @@
 package DP;
 
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 
 public class P_322 {
 
-    static  int INF ;
-    public static void main(String[] args) {
-        int[] coins = { 1,3,7,4};
-        int amount = 11;
-        INF = amount+31;
-        System.out.println("Answer : " + coinChange(coins, amount));
+    static int INF;
 
-        Map<String, Integer> map = new HashMap<>();
-        System.out.println("Answer Just checking : " + coinChangeMemo(coins, map, amount, 0));
-      
-        System.out.println("Answer DP : " + coinChangeDP(coins, amount));
+    public static void main(String[] args) {
+        int[] coins = { 1, 3, 7, 4 };
+        int amount = 11;
+        INF = amount + 31;
+        System.out.println("Answer : " + coinChange(coins, amount));
+        int[] memo = new int[amount + 1];
+        Arrays.fill(memo, -2);
+        System.out.println("Answer Just checking : " + coinChangeMemo(coins, memo, amount));
+
     }
 
-    public static int coinChangeMemo(int coins[], Map<String, Integer> map, int amount, int i) {
+    public static int coinChangeMemo(int coins[], int memo[], int amount) {
         if (amount == 0) {
             return 0;
         }
-        if (i >= coins.length) {
 
-            return INF;
-        }
-        String key = i + "_" + amount;
-        if (map.containsKey(key)) {
-            return map.get(key);
+        if (amount < 0) {
+            return -1;
         }
 
-        if (coins[i] <= amount) {
-
-            int ans1 = 1 + coinChangeMemo(coins, map, amount - coins[i], i);
-            int ans2 = coinChangeMemo(coins, map, amount, i + 1);
-
-            int result = Math.min(ans1, ans2);
-            map.put(key, result);
-            return map.get(key);
-        } else {
-            int exclude = coinChangeMemo(coins, map, amount, i + 1);
-            map.put(key, exclude);
-            return map.get(key);
+        if (memo[amount] != -2) {
+            return memo[amount];
         }
+
+        int best = Integer.MAX_VALUE;
+
+        for (int c : coins) {
+            int choice = coinChangeMemo(coins, memo, amount - c);
+            if (choice >= 0)
+                best = Math.min(best, choice + 1);
+        }
+        memo[amount] = best == Integer.MAX_VALUE ? -1 : best;
+        return memo[amount];
     }
 
-    public static   int coinChangeDP(int coins[], int amount) {
-        int dp[][] = new int[coins.length + 1][amount + 1];
-        for(int i = 0; i < dp.length; i++) {
-            Arrays.fill(dp[i], -1);
-        }
-         for (int arr[] : dp) {
-            System.out.println(Arrays.toString(arr));
-            System.out.println("-------------------");
-        }
-
-        int result = solve(coins, amount, 0, amount, dp);
-
-         for (int arr[] : dp) {
-            System.out.println(Arrays.toString(arr));
-            System.out.println("-------------------");
-        }
-        return result == Integer.MAX_VALUE-1 ? -1 : result;
-    }
-
-    public static  int solve(int coins[], int amount, int i, int target, int dp[][]) {
+    public static int solve(int coins[], int amount, int i, int target, int dp[][]) {
         if (target == 0) {
             return 0;
         }
@@ -86,7 +61,6 @@ public class P_322 {
             return dp[i][target] = solve(coins, amount, i + 1, target, dp);
         }
     }
-
 
     public static int coinChange(int[] coins, int amount) {
         int INFTY = INF;

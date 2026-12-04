@@ -6,11 +6,7 @@ import java.util.HashMap;
 public class P_213 {
     public static void main(String[] args) {
         int[] arr = { 1 };
-        // if (house.length == 1) {
-        // System.out.println("Answer : " + house[0]);
-        // } else {
-        // System.out.println("Answer : " + rob(house));
-        // }
+        
         HashMap<Integer, Integer> map = new HashMap<>();
         int z = memo(0, arr.length - 2, arr, map);
         HashMap<Integer, Integer> map1 = new HashMap<>();
