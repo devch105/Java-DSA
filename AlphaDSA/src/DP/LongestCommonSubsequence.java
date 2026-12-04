@@ -5,7 +5,7 @@ import java.util.Arrays;
 public class LongestCommonSubsequence {
     public static void main(String[] args) {
         String str1 = "abcde"; // len =n
-        String str2 = "ace"; // len =m
+        String str2 = "bdgek"; // len =m
         int dp[][] = new int[str1.length() + 1][str2.length() + 1];
         for (int arr[] : dp) {
             Arrays.fill(arr, -1);
@@ -23,6 +23,7 @@ public class LongestCommonSubsequence {
         char c1 = str1.charAt(n - 1);
         char c2 = str2.charAt(m - 1);
         if (c1 == c2) {
+
             return longestCommonSubsequence(str1, str2, n - 1, m - 1) + 1;
         } else {
             int len1 = longestCommonSubsequence(str1, str2, n - 1, m);
@@ -44,6 +45,8 @@ public class LongestCommonSubsequence {
         char c2 = str2.charAt(m - 1);
 
         if (c1 == c2) {
+
+            System.out.println("Match found : " + c1 + " " + c2);
             dp[n][m] = 1 + memo(str1, str2, n - 1, m - 1, dp);
             return dp[n][m];
         } else {
@@ -61,7 +64,7 @@ public class LongestCommonSubsequence {
             for (int j = 1; j <= str2.length(); j++) {
                 char c1 = str1.charAt(i - 1);
                 char c2 = str2.charAt(j - 1);
-                if (c1 == c2) { 
+                if (c1 == c2) {
                     dp[i][j] = 1 + dp[i - 1][j - 1];
                 } else {
                     int include = dp[i - 1][j];
