@@ -11,7 +11,7 @@ public class P_91 {
         Arrays.fill(dp, -1);
 
         System.out.println("Answer : " + solve(0, s, dp));
-
+        System.out.println("Answer : " + tabulation(s));
     }
 
     public static int solve(int i, String s, int dp[]) {
@@ -37,5 +37,23 @@ public class P_91 {
         int result = first + second;
         dp[i] = result;
         return dp[i];
+    }
+
+
+    public static int tabulation(String s){
+        int n = s.length();
+        int dp[] = new int[n+1];
+        dp[n]=1;
+        for(int i = n-1; i>=0; i--){
+            if(s.charAt(i)=='0'){
+                continue;
+            }
+            dp[i]   = dp[i+1];
+            boolean pair = i+1<n && (Integer.parseInt(s.substring(i,i+2)) <= 26);
+            if(pair){
+                dp[i] += dp[i+2];
+            }
+        }
+        return dp[0];
     }
 }
