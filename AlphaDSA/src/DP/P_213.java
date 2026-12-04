@@ -5,14 +5,14 @@ import java.util.HashMap;
 
 public class P_213 {
     public static void main(String[] args) {
-        int[] arr = { 1 };
-        
-        HashMap<Integer, Integer> map = new HashMap<>();
-        int z = memo(0, arr.length - 2, arr, map);
-        HashMap<Integer, Integer> map1 = new HashMap<>();
-        int o = memo(1, arr.length - 1, arr, map1);
-        System.out.println();
-        Math.max(z, o);
+        int[] arr = { 2, 3, 2, 1, 5, 2 };
+
+
+        System.out.println("Answer : " + robMemo(arr));
+
+        int first = tab(arr, arr.length - 2);
+        int second = tab(arr, arr.length - 1);
+        System.out.println("Tabulation : " + Math.max(first, second));
     }
 
     public static int memo(int i, int x, int arr[], HashMap<Integer, Integer> map) {
@@ -30,13 +30,23 @@ public class P_213 {
         return map.get(i);
     }
 
-    public static int rob(int[] arr) {
+    public static int robMemo(int[] arr) {
         int dp[] = new int[arr.length];
         Arrays.fill(dp, -1);
         int first = solve(0, arr.length - 2, arr, dp);
         Arrays.fill(dp, -1);
         int second = solve(1, arr.length - 1, arr, dp);
         return Math.max(first, second);
+    }
+
+    public static int tab(int arr[], int end) {
+        int dp[] = new int[arr.length];
+        dp[0] = arr[0];
+        dp[1] = Math.max(arr[0], arr[1]);
+        for (int i = 2; i <= end; i++) {
+            dp[i] = Math.max(dp[i - 1], dp[i - 2] + arr[i]);
+        }
+        return dp[end - 1];
     }
 
     public static int solve(int i, int x, int nums[], int dp[]) {
