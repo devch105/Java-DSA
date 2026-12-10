@@ -15,19 +15,32 @@ public class LIS {
     }
 
     public static int lis(int arr[]) {
-        Set<Integer> set = new HashSet<>();
-        for (int i : arr) {
-            set.add(i);
-        }
-        int temp[] = set.stream().mapToInt(Integer::intValue).toArray();
-        Arrays.sort(temp);
-        int dp[][] = new int[arr.length + 1][temp.length + 1];
-        for (int ex[] : dp) {
-            Arrays.fill(ex, -1);
-        }
-        System.out.println("Tab : " + Tab(arr, temp));
-        return Memo(arr, temp, arr.length, temp.length, dp);
+       int n = arr.length;
+       int dp[][] = new int[n][n+1];
+
+       for(int temp[] : dp){
+          Arrays.fill(temp,-1);
+       }
+
+       return solve(arr, 0,-1,dp);
         
+    }
+
+    private static int solve(int[] arr, int indx, int prev, int[][] dp) {
+       if(indx >= arr.length){return 0;}
+
+       if(dp[indx][prev+1] !=-1){
+        return dp[indx][prev+1];
+       }
+
+       int len = solve(arr, indx+1, prev, dp);
+
+       if(prev == -1  || arr[indx] > arr[prev]){
+        len = Math.max(len , 1 + solve(arr, indx+1, indx, dp));
+        System.out.print("-> "+arr[indx]);
+       }
+
+       return dp[indx][prev+1] = len;
     }
 
     public static int recursion(int nums[] , int i, int prev){
@@ -49,25 +62,7 @@ public class LIS {
 
 
 
-    public static int Memo(int arr[], int temp[], int n, int m, int[][] dp) {
-        if (n == 0 || m == 0) {
-            return 0;
-        }
-
-        if (dp[n][m] != -1) {
-            return dp[n][m];
-        }
-
-        if (arr[n - 1] == temp[m - 1]) {
-            dp[n][m] = 1 + Memo(arr, temp, n - 1, m - 1, dp);
-            return dp[n][m];
-        } else {
-            int ans1 = Memo(arr, temp, n - 1, m, dp);
-            int ans2 = Memo(arr, temp, n, m - 1, dp);
-            return dp[n][m] = Math.max(ans1, ans2);
-        }
-
-    }
+    
 
 
     public static int newTab(int arr[]){

@@ -1,5 +1,7 @@
 package DP;
 
+import java.util.Arrays;
+
 public class EditDistance {
     public static void main(String[] args) {
         String w1 = "intention", w2 = "execution";
@@ -21,6 +23,10 @@ public class EditDistance {
                 }
             }
         }
+        System.out.println("Before DP");
+        for (int arr[] : dp) {
+            System.out.println(Arrays.toString(arr));
+        }
 
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
@@ -39,6 +45,11 @@ public class EditDistance {
                 }
 
             }
+        }
+        System.out.println("After DP");
+
+        for (int arr[] : dp) {
+            System.out.println(Arrays.toString(arr));
         }
         return dp[n][m];
     }
